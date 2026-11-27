@@ -1,0 +1,33 @@
+node_modules/
+.next/
+out/
+cache/
+broadcast/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Logs and page snapshots a browser-automation tool leaves where it is run.
+.playwright-cli/
+
+# Secrets never go in the repository.
+.env
+.env.*
+!.env.example
+*.key
+keys/
+
+# Local builds of third-party code
+signer/.deps/
+signer/bin/
+
+# Design workspace: review captures are large and regenerated; the reference boards were
+# downloaded from a catalog and are not ours to redistribute.
+web/.impeccable/review/
+web/.impeccable/refs/
+web/.impeccable/mocks/
+web/.impeccable/decision-payload.json
+web/.impeccable/hook.cache.json
+
+# Video production workspace: recordings, renders and audio are large and are rebuilt from their scripts.
+scratchpad/

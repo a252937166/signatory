@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+  - web
+  - scripts
+
+# esbuild (used by tsx) checks its platform binary on install. Nothing else may run scripts.
+allowBuilds:
+  esbuild: true

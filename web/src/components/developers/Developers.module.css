@@ -1,0 +1,653 @@
+/* The developers' guide: the desk edition, set for reading. One instrument, then code. */
+
+.article {
+  min-width: 0;
+}
+
+.article header :global(.title) {
+  max-width: none;
+}
+
+/* The invitation takes its own line, directly above the instrument it points to. */
+.article header :global(.lede) strong {
+  display: block;
+  margin-top: 0.45em;
+}
+
+/* A compound word that must not break at its hyphen. */
+.together {
+  white-space: nowrap;
+}
+
+/* The instrument follows the claim directly: it is the claim, working. */
+.article > section.first {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.first .bench {
+  margin-top: 0;
+}
+
+.fine {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+/* A name inside a section: an object or a case, in the italic. */
+.article h3 {
+  margin-top: 30px;
+  font-size: 1.42rem;
+  font-weight: 500;
+  line-height: 1.18;
+}
+
+.article h3 + :global(.prose) {
+  margin-top: 8px;
+}
+
+.article :global(.prose) code,
+.fine code,
+.examples code,
+.facts dt code {
+  padding: 1px 5px 2px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--raised);
+  font-size: 0.84em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- the instrument */
+
+.bench {
+  margin-top: 20px;
+  padding: 20px clamp(14px, 2vw, 24px) 20px;
+  border: 1px solid var(--text);
+  background: var(--raised);
+}
+
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.field {
+  flex: 1 1 15rem;
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  caret-color: var(--signal);
+}
+
+.field input:hover {
+  border-color: var(--text-3);
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/*
+ * The call, to scale: three lengths of calldata in the order the verifier reads them. They are
+ * laid down in that order when a message is signed. A part that has been tampered with is left
+ * open and ringed in the refusal ink.
+ */
+.call {
+  margin: 22px 0 0;
+}
+
+.call figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.parts,
+.partNames {
+  display: grid;
+  grid-template-columns: minmax(0, 1952fr) minmax(0, 3309fr) minmax(5px, 32fr);
+  gap: 3px;
+}
+
+.parts {
+  height: 16px;
+  margin-top: 10px;
+}
+
+.parts i {
+  border: 1px solid var(--rule-strong);
+  background: linear-gradient(var(--text), var(--text)) left / 0% 100% no-repeat;
+  transition: border-color 0.2s var(--ease);
+}
+
+.call[data-filled="true"] .parts i {
+  border-color: var(--text);
+  background-size: 100% 100%;
+  animation: laid 0.4s var(--ease) both;
+}
+
+.call[data-filled="true"] .parts i:nth-child(2) {
+  animation-duration: 0.55s;
+  animation-delay: 0.16s;
+}
+
+.call[data-filled="true"] .parts i:nth-child(3) {
+  animation-duration: 0.2s;
+  animation-delay: 0.52s;
+}
+
+.call[data-filled="true"] .parts i[data-altered="true"] {
+  border-color: var(--signal);
+  background-image: none;
+  animation: none;
+}
+
+@keyframes laid {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+.partNames {
+  margin-top: 7px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.partNames li {
+  display: grid;
+  min-width: 0;
+}
+
+.partNames b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.partNames :global(.figure) {
+  font-size: 0.94em;
+  white-space: nowrap;
+}
+
+.partNames li[data-altered="true"] b {
+  color: var(--signal);
+}
+
+/* The message is a sliver at this scale, so its name hangs back from the right edge. */
+.partNames li:last-child {
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.readout {
+  display: grid;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--rule);
+  animation: arrive 0.32s var(--ease);
+}
+
+.readout > div {
+  display: grid;
+  grid-template-columns: 6.8rem minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.readout dt {
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 2.05;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.readout dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+}
+
+.readout dd :global(.figure) {
+  margin-right: 0.3em;
+  font-size: 0.88em;
+  color: var(--text);
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 0.35em;
+  font-weight: 600;
+  color: var(--text);
+  vertical-align: bottom;
+}
+
+.verdict svg,
+.answer svg {
+  flex: none;
+}
+
+.verdict[data-verdict] {
+  color: var(--signal);
+}
+
+.inline {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.inline:hover:not(:disabled) {
+  text-decoration-color: currentColor;
+}
+
+.inline:disabled {
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+.cheat {
+  margin-top: 16px;
+  animation: arrive 0.32s var(--ease);
+}
+
+.cheat > p {
+  font-size: 0.94rem;
+  color: var(--text-2);
+}
+
+.cheats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 14px clamp(14px, 2vw, 28px);
+  margin-top: 12px;
+}
+
+.cheats li {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  align-content: start;
+}
+
+.answer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 1.5rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+
+/* The word is the verdict; the block and the time beside it are the evidence, in the reading ink. */
+.answer[data-verdict="refused"],
+.answer[data-verdict="valid"] {
+  align-items: flex-start;
+  color: var(--text-2);
+}
+
+.answer svg {
+  margin-top: 2px;
+}
+
+.answer strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.answer[data-verdict="refused"] strong,
+.answer[data-verdict="unreachable"] {
+  color: var(--signal);
+}
+
+.answer[data-verdict="unreachable"] {
+  font-weight: 600;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ----------------------------------------------------------------------- code */
+
+.code {
+  margin: 18px 0 0;
+  border: 1px solid var(--rule);
+  background: var(--raised);
+}
+
+.code figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.84rem;
+  color: var(--text-3);
+}
+
+.code figcaption > :first-child {
+  margin-right: auto;
+}
+
+.code figcaption > :global(.figure) {
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 16px 16px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  font-size: 0.8rem;
+  line-height: 1.72;
+  tab-size: 2;
+}
+
+.code pre:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Code is read character by character: no ligature turns two signs into one. */
+.code code {
+  font-size: inherit;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  font-feature-settings:
+    "liga" 0,
+    "calt" 0;
+}
+
+.comment {
+  color: var(--text-3);
+}
+
+/* ------------------------------------------------------------------- examples */
+
+.examples {
+  display: grid;
+  margin-top: 24px;
+}
+
+.examples > li {
+  padding: 18px 0 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.examples > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.examples h3 {
+  margin-top: 0;
+}
+
+.examples :global(.prose) {
+  max-width: 60ch;
+  margin-top: 8px;
+  font-size: 0.98rem;
+}
+
+.command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+.command > code {
+  padding: 5px 10px 6px;
+  font-size: 0.8rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ran {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 16px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+
+.ran > span:first-of-type {
+  font-weight: 600;
+}
+
+.source {
+  margin-top: 12px;
+}
+
+.source summary {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.source summary::-webkit-details-marker {
+  display: none;
+}
+
+.source summary:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.source[open] summary {
+  color: var(--text);
+}
+
+.source .code {
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------- tables */
+
+.forms,
+.costs {
+  margin-top: 20px;
+}
+
+.forms th[scope="row"] {
+  width: 30%;
+  min-width: 13rem;
+  padding: 0.82rem 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  text-transform: none;
+  color: var(--text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
+}
+
+.forms td {
+  min-width: 12rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.costs th[scope="row"] {
+  padding: 0.82rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+  color: var(--text);
+  white-space: normal;
+}
+
+/* Names and what they are, row by row: network facts, contract addresses, the repository's folders. */
+.facts {
+  display: grid;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.facts dt {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.facts dd small {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+/* A value and its copy button on one line; what the value is, underneath. */
+.facts dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 14px;
+  min-width: 0;
+  color: var(--text-2);
+}
+
+.facts dd > span,
+.facts dd > a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.facts dd > small {
+  grid-column: 1 / -1;
+}
+
+.facts dd :global(.figure) {
+  font-size: 0.86em;
+  color: var(--text);
+}
+
+/* The next places to go, at the foot of the guide. */
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+@media (max-width: 760px) {
+  /* The forms table becomes stacked entries: the bytes, then each cell under its own label. */
+  .forms thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .forms tr {
+    display: grid;
+    gap: 8px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .forms th[scope="row"],
+  .forms td,
+  .forms td + td,
+  .forms th[scope="row"] + td {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .forms td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+}
+
+@media (max-width: 640px) {
+  .readout > div,
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ask :global(.btn) {
+    flex: 1 1 auto;
+  }
+}

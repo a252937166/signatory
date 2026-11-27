@@ -1,0 +1,14 @@
+{
+  "verifier": "0x3066c6fff86d50FcEC743A6CD9f363e710919919",
+  "factory": "0x4210100f72628a3b0499c13dd6Ba7f0DeED54eD5",
+  "implementation": "0xfeddb5aF80f450C1C896bB4Afbee52a3de8284C3",
+  "checkout": "0x0433E5A3043DD88892daA697712A5Dc8ef3bd9a8",
+  "merchant": "0x071b3f4f8c8A137448440891D3f3704BDB5e0eA6",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "transactions": {
+    "verifier": "0x13ae7d6b8189789889f29ab1ee52a85b13163639a7bef17ed8ba6cf59db8e20c",
+    "factory": "0xabefea979fe3efb0a91c144a978f9ccf7938a088b575b50b0ad0ef7327acde34",
+    "checkout": "0x5f284f330d33d06246349de7076fb7155312df12f8193f3191db21b7b7924fc1"
+  },
+  "fromBlock": 3918586
+}

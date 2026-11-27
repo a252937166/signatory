@@ -1,0 +1,31 @@
+{
+  "name": "@signatory/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "deploy": "tsx src/deploy.ts",
+    "verify": "tsx src/verify.ts",
+    "compat": "tsx src/compat.ts",
+    "evidence": "tsx src/evidence.ts",
+    "evidence:md": "tsx src/evidence-md.ts",
+    "drill:setup": "tsx src/drill-setup.ts",
+    "drill": "tsx src/drill.ts",
+    "recover": "tsx src/recover.ts",
+    "example:verify": "tsx src/examples/verify.ts",
+    "example:account": "tsx src/examples/account.ts",
+    "example:pay": "tsx src/examples/pay.ts",
+    "example:run": "tsx src/examples/run.ts"
+  },
+  "dependencies": {
+    "@signatory/core": "workspace:*",
+    "viem": "^2.58.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

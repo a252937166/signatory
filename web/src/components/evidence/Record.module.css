@@ -1,0 +1,266 @@
+.article {
+  min-width: 0;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 22px;
+  padding: 12px 14px;
+  border: 1px solid var(--text);
+  background: var(--raised);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.summary button {
+  margin-left: auto;
+}
+
+/* The verdict and its glyph are one run of text, so the glyph stays on the first line at any width. */
+.summary > span {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.summary > span > svg {
+  display: inline-block;
+  margin-right: 0.55em;
+  vertical-align: -0.16em;
+}
+
+.chart {
+  margin: 26px 0 0;
+  padding: 22px clamp(12px, 2vw, 24px) 14px;
+  border: 1px solid var(--rule);
+  background: var(--raised);
+}
+
+.chart figcaption {
+  margin-top: 12px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+.steps {
+  display: grid;
+  margin-top: 26px;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0 18px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 20px;
+}
+
+.ordinal {
+  padding-top: 0.5em;
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.steps h3 {
+  font-size: 1.42rem;
+  font-weight: 500;
+  line-height: 1.18;
+}
+
+/* A smaller face fits more characters in the same width, so the measure is drawn in. */
+.steps :global(.prose) {
+  max-width: 58ch;
+  margin-top: 8px;
+  font-size: 0.98rem;
+}
+
+.outcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 16px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+
+.outcome > span:first-of-type {
+  font-weight: 600;
+}
+
+.outcome[data-refused="true"] > span:first-of-type {
+  color: var(--signal);
+}
+
+.mark {
+  padding: 2px 8px 3px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.mark[data-check="match"] {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.mark[data-check="differs"],
+.mark[data-check="unreachable"] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* A verdict is stamped: the receipts are answered in the record's order, one after another. */
+.mark[data-check] {
+  animation: stamped 0.5s var(--ease) calc(var(--i, 0) * 45ms) both;
+}
+
+@keyframes stamped {
+  from {
+    opacity: 0;
+    border-color: var(--amber);
+    color: var(--amber);
+    transform: translateY(3px);
+  }
+}
+
+/* Arriving at a step from the chart or a link: the step is marked for a moment. */
+.steps li:target {
+  animation: found 2s var(--ease);
+}
+
+@keyframes found {
+  from {
+    background-color: color-mix(in srgb, var(--amber) 20%, transparent);
+  }
+}
+
+.checks {
+  display: grid;
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+}
+
+.checks > div {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px dotted var(--rule-strong);
+}
+
+.checks dt {
+  color: var(--text-3);
+}
+
+.checks dd {
+  overflow-wrap: anywhere;
+}
+
+/* Hashes and addresses stay at a readable 12px and above. */
+.checks :global(.figure) {
+  font-size: 0.9em;
+}
+
+.contracts {
+  margin-top: 18px;
+}
+
+.contracts th[scope="row"] {
+  padding: 0.82rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+  color: var(--text);
+  white-space: normal;
+  min-width: 13rem;
+}
+
+/* An address may break where its column is narrow; the arrow stays with its last characters. */
+.contracts td {
+  white-space: normal;
+}
+
+/* Where the column has the room, an address is one unbroken line and the contract's name wraps instead. */
+@media (min-width: 1280px) {
+  .contracts td:nth-child(2) {
+    white-space: nowrap;
+  }
+}
+
+.code {
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  background: var(--raised);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.code code {
+  font-size: inherit;
+}
+
+.limits {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.limits li {
+  max-width: 60ch;
+}
+
+@media (max-width: 640px) {
+  .checks > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* The contracts table becomes stacked entries: the name, then its address, then its transaction. */
+  .contracts thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .contracts tr {
+    display: grid;
+    gap: 4px;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .contracts th[scope="row"],
+  .contracts td,
+  .contracts td + td,
+  .contracts th + td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .steps li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .ordinal {
+    padding-top: 0;
+  }
+}

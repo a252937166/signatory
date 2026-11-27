@@ -1,0 +1,565 @@
+/*
+ * The wallet control: the app header's right-hand slot, the panel it opens, and the list of
+ * wallets. All of it is the desk edition's own: ruled sheets, no shadow; a sheet laid over the
+ * page is bounded by the edge tone and the page behind a dialog is put under an ink veil.
+ */
+
+/* The control stands the full height of the header's row, so its panel can hang from the header's rule. */
+.wallet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------- marks */
+
+/* A wallet's mark in a ruled tile, so marks of every colour and shape sit alike. */
+.mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--text);
+}
+
+.mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A mark a wallet announced for itself may be any shape: it is set inside the tile, not cropped by it. */
+.mark[data-fit="inside"] img {
+  padding: 2px;
+  object-fit: contain;
+}
+
+/* ------------------------------------------------------------- the control */
+
+/* The ring is drawn again when the control is pointed at, the way the wordmark's is. */
+.chip:hover .ring,
+.chip:focus-visible .ring {
+  stroke-dasharray: 1;
+  animation: draw 0.7s var(--ease) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+ * One object in every state: a ruled tile at the left and a label at the right. The tile holds an
+ * open ring until there is a wallet, then that wallet's mark; the label is the invitation, then
+ * the address in the measurement face. It is ruled, never filled.
+ */
+.chip {
+  gap: 0.62em;
+  padding: 0 0.78em 0 0.42em;
+}
+
+.chip[data-face="connect"] {
+  padding-right: 0.9em;
+}
+
+/* The measurement face has one weight; the button's own would be faked on it. */
+.chip :global(.figure) {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.chip[aria-expanded="true"] {
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+/* A wallet that is not answering just now keeps its place and goes quiet. */
+.chip[data-face="asleep"] .mark {
+  opacity: 0.55;
+}
+
+.chip[data-face="asleep"] :global(.figure) {
+  color: var(--text-3);
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-3);
+  transition: transform 0.2s var(--ease);
+}
+
+.chip[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------- the panel */
+
+/* The panel hangs from the header's rule: its top edge lies on it. */
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 30;
+  width: min(22.5rem, calc(100vw - 2 * var(--gutter) - 2 * var(--frame)));
+  padding: 18px 18px 16px;
+  border: 1px solid var(--edge);
+  background: var(--raised);
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  animation: arrive 0.3s var(--ease);
+}
+
+.menu:focus {
+  outline: none;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.menuHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.menuHead :global(.name) {
+  font-size: 1.24rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.menuHead p + p {
+  margin-top: 1px;
+  font-size: 0.84rem;
+  color: var(--text-3);
+}
+
+/* The whole address, which breaks wherever its column ends, and its copy control beside the last characters. */
+.whole {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.whole :global(.figure) {
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  margin-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.facts dd {
+  color: var(--text-2);
+}
+
+.facts a {
+  color: var(--text);
+}
+
+.role {
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+.trouble {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: var(--signal);
+}
+
+.menuActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* An action inside a sentence. */
+.inline {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--rule-strong);
+  cursor: pointer;
+}
+
+.inline:hover {
+  text-decoration-color: currentColor;
+}
+
+.inline:disabled {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+/* ---------------------------------------------------------------- the list */
+
+/*
+ * The list of wallets is a sheet laid over the page. It is the one place the app interrupts: a
+ * wallet's own window opens over it, and the sheet says what that window is asking.
+ */
+.picker {
+  width: min(30rem, calc(100vw - 2 * var(--frame)));
+  max-width: none;
+  max-height: min(47rem, calc(100dvh - 2 * var(--frame)));
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--edge);
+  background: var(--raised);
+  color: var(--text);
+}
+
+.picker[open] {
+  display: flex;
+  flex-direction: column;
+  animation: arrive 0.32s var(--ease);
+}
+
+/* The veil takes its tone from the edition. An older browser that hands a backdrop no custom properties gets the same ink written out. */
+.picker::backdrop {
+  background: rgb(13 27 51 / 0.44);
+  background: var(--veil, rgb(13 27 51 / 0.44));
+  animation: veil 0.24s var(--ease, ease-out);
+}
+
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The sheet is a plate: a ringed node where its rules meet. */
+.picker::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, var(--raised) 0 1.6px, var(--edge) 2px 3px, transparent 3.4px) top left / 7px 7px no-repeat,
+    radial-gradient(circle at center, var(--raised) 0 1.6px, var(--edge) 2px 3px, transparent 3.4px) top right / 7px 7px no-repeat,
+    radial-gradient(circle at center, var(--raised) 0 1.6px, var(--edge) 2px 3px, transparent 3.4px) bottom left / 7px 7px no-repeat,
+    radial-gradient(circle at center, var(--raised) 0 1.6px, var(--edge) 2px 3px, transparent 3.4px) bottom right / 7px 7px no-repeat;
+}
+
+.pickerHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px 16px;
+  padding: 22px 24px 0;
+}
+
+.pickerHead p {
+  grid-column: 1 / -1;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+
+.close:hover {
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.pickerBody {
+  min-height: 0;
+  padding: 0 24px 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--rule-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.pickerBody h3 {
+  margin-top: 22px;
+}
+
+.none {
+  margin-top: 20px;
+  font-size: 0.92rem;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.list {
+  margin-top: 9px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* What the list leaves out: every other wallet that would work. */
+.any {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+/* A wallet: its mark, its name, and at the right what pressing the row does. */
+.row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% + 16px);
+  min-height: 54px;
+  margin-inline: -8px;
+  padding: 9px 8px;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease);
+}
+
+.row:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text) 3.5%, transparent);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.row:disabled {
+  cursor: default;
+}
+
+/* While one wallet is being asked, the others wait. */
+.row:disabled:not([data-state]) {
+  opacity: 0.45;
+}
+
+.rowText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowText strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rowText > span {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.rowText > .rowProblem {
+  color: var(--signal);
+}
+
+.rowAct {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease);
+}
+
+.row:hover:not(:disabled) .rowAct {
+  color: var(--text);
+}
+
+.row:hover:not(:disabled) :global(.onward) {
+  transform: translateX(3px);
+}
+
+/* A wallet being asked is the step in hand, so its ring takes the annotation ink. */
+.row[data-state="working"] .rowAct {
+  color: var(--amber);
+}
+
+.row[data-state="done"] .rowAct {
+  color: var(--text);
+}
+
+.row[data-state="done"] {
+  animation: landed 1.6s var(--ease);
+}
+
+@keyframes landed {
+  from {
+    background: color-mix(in srgb, var(--amber) 22%, transparent);
+  }
+}
+
+.pickerFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 14px;
+  padding: 12px 24px 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.pickerFoot p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+.pickerFoot :global(.btn) {
+  flex: none;
+}
+
+/*
+ * Under the wordmark's row width the control keeps to the right edge even if it has to take a row
+ * of its own, so its panel, which hangs from that edge, always stays on the screen.
+ */
+@media (max-width: 760px) {
+  .wallet {
+    margin-left: auto;
+  }
+
+  /* Here the rule under the wordmark's row is the navigation's top edge, a little further down. */
+  .menu {
+    top: calc(100% + 10px);
+  }
+}
+
+/*
+ * On a phone the control still says "Connect wallet" in full, as it does everywhere else; only on
+ * the narrowest phones, where it would not fit beside the wordmark, does it say less.
+ */
+@media (max-width: 420px) {
+  .chip {
+    padding-right: 0.7em;
+  }
+
+  .chip .chevron {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .chip .rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .chip {
+    padding-right: 0.6em;
+  }
+}
+
+/* On a phone the sheet comes up from the bottom edge and is as wide as the screen. */
+@media (max-width: 560px) {
+  .picker {
+    width: 100%;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-inline: 0;
+    border-bottom: 0;
+  }
+
+  .picker::before {
+    display: none;
+  }
+
+  .pickerHead {
+    padding: 20px var(--gutter) 0;
+  }
+
+  .pickerBody {
+    padding-inline: var(--gutter);
+  }
+
+  .pickerFoot {
+    padding: 14px var(--gutter) max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (pointer: coarse) {
+  .close {
+    width: 40px;
+    height: 40px;
+  }
+}

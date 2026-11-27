@@ -1,0 +1,575 @@
+/*
+ * Signatory: the Lattice Atlas.
+ *
+ * Two editions of one chart. The field edition (dark) is the atlas at the eyepiece: landing and
+ * drill. The desk edition (light) is the same atlas printed for a desk: the app, the developers'
+ * guide and the record.
+ * Every colour below is a role; components never name a hue.
+ */
+
+:root {
+  /* field edition */
+  --ground: #0b1428;
+  --ground-deep: #070d1c;
+  --raised: #101c38;
+  --rule: #25365a;
+  --rule-strong: #3d5282;
+  /* The boundary of something that can be pressed or typed in: at least 3:1 against the ground. */
+  --edge: #566ea3;
+  --text: #f1eee4;
+  --text-2: #bcc4d4;
+  --text-3: #8b98b2;
+  --signal: #f2573c;
+  --signal-strong: #ff7458;
+  --on-signal: #0b1428;
+  --amber: #e9a94c;
+  --star: #f1eee4;
+  --select: rgb(242 87 60 / 0.38);
+
+  --serif: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Two curves. What arrives or is drawn settles; what is carried along a line sets off and lands. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --travel: cubic-bezier(0.5, 0, 0.2, 1);
+  --frame: clamp(12px, 1.6vw, 24px);
+  --gutter: clamp(20px, 4.2vw, 72px);
+  --measure: 66ch;
+
+  color-scheme: dark;
+}
+
+.desk {
+  --ground: #f2f4f7;
+  --ground-deep: #e5e8ee;
+  --raised: #fafbfd;
+  --rule: #cfd4db;
+  --rule-strong: #98a2b5;
+  --edge: #7d8aa4;
+  --ink-hover: #1b2d52;
+  --text: #0d1b33;
+  --text-2: #3f4b66;
+  --text-3: #5f6a85;
+  --signal: #c63a22;
+  --signal-strong: #a82d18;
+  --on-signal: #fafbfd;
+  --amber: #8a5d0e;
+  --star: #0d1b33;
+  --select: rgb(13 27 51 / 0.16);
+  /* What is laid over the page while a sheet asks for attention: the ink, thinned. */
+  --veil: rgb(13 27 51 / 0.44);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground-deep);
+  scrollbar-color: var(--rule-strong) var(--ground-deep);
+  scrollbar-width: thin;
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has(.desk) {
+  background: #e5e8ee;
+  scrollbar-color: #98a2b5 #e5e8ee;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  font-feature-settings: "ss01" on;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.desk {
+  background: var(--ground);
+  color: var(--text);
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--select);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--rule-strong);
+  transition:
+    text-decoration-color 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------- lettering */
+
+/*
+ * Names and headlines: the atlas's engraved italic. It is a display cut with hairline strokes, so
+ * its weight follows its size: light at display sizes only (h1, h2 and the console's large
+ * balance figure), regular for names from about 25px, and medium at 24px and below (set where
+ * each small name is styled).
+ */
+.name {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: clamp(3.1rem, 6.3vw, 6rem);
+  font-weight: 300;
+  line-height: 0.97;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  font-size: clamp(2.2rem, 3.9vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.02;
+}
+
+.heading {
+  font-size: clamp(1.55rem, 2.1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.006em;
+}
+
+.lede {
+  font-size: clamp(1.06rem, 1.25vw, 1.2rem);
+  line-height: 1.58;
+  color: var(--text-2);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.prose {
+  color: var(--text-2);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.prose strong,
+.lede strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Legends and table heads: small capitals, tracked, in the annotation ink. */
+.legend {
+  font-family: var(--sans);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.legend.quiet {
+  color: var(--text-3);
+}
+
+/* Measurements: hashes, addresses, blocks, gas. */
+.figure,
+code {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.01em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.signal {
+  color: var(--signal);
+}
+
+.amber {
+  color: var(--amber);
+}
+
+.muted {
+  color: var(--text-3);
+}
+
+/* ------------------------------------------------------------------ controls */
+
+.btn {
+  --btn-ink: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0 1.35em;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--btn-ink);
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.primary {
+  --btn-ink: var(--on-signal);
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.btn.primary:hover {
+  border-color: var(--signal-strong);
+  background: var(--signal-strong);
+}
+
+/* On the desk the principal action is ink, and the signal ink is kept for refusals. */
+.desk .btn.primary {
+  --btn-ink: var(--raised);
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.desk .btn.primary:hover {
+  border-color: var(--ink-hover);
+  background: var(--ink-hover);
+}
+
+.btn.danger {
+  --btn-ink: var(--signal);
+  border-color: color-mix(in srgb, var(--signal) 78%, transparent);
+}
+
+.btn.danger:hover {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 9%, transparent);
+}
+
+.btn.small {
+  min-height: 34px;
+  padding: 0 0.85em;
+  font-size: 0.82rem;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.btn[data-busy="true"] {
+  cursor: progress;
+}
+
+/*
+ * Work in progress: a ring drawn along its stroke, the way the charts ring an object, then drawn
+ * again. Nothing spins. With reduced motion the ring is simply there.
+ */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.btn[data-busy="true"]::before {
+  content: "";
+  width: 0.86em;
+  height: 0.86em;
+  border-radius: 50%;
+  background: conic-gradient(currentColor var(--sweep), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.7px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.7px), #000 calc(100% - 1.5px));
+  animation: ring-sweep 1.15s var(--ease) infinite forwards;
+}
+
+@keyframes ring-sweep {
+  from {
+    --sweep: 0deg;
+  }
+
+  to {
+    --sweep: 360deg;
+  }
+}
+
+.ring-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ring-draw 1.15s var(--ease) infinite forwards;
+}
+
+@keyframes ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+ * Small answers to the pointer. An arrow leans the way its link goes; the mark's ring is drawn
+ * again when the wordmark is pointed at.
+ */
+.outward,
+.onward {
+  transition: transform 0.2s var(--ease);
+}
+
+a:hover .outward,
+a:focus-visible .outward {
+  transform: translate(1.5px, -1.5px);
+}
+
+a:hover .onward,
+a:focus-visible .onward,
+.btn:hover .onward {
+  transform: translateX(3px);
+}
+
+a:hover .mark-ring,
+a:focus-visible .mark-ring {
+  stroke-dasharray: 1;
+  animation: ring-draw 0.7s var(--ease) both;
+}
+
+.link-quiet {
+  color: var(--text-2);
+  text-decoration-color: transparent;
+}
+
+.link-quiet:hover {
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------- chart frame */
+
+/*
+ * A plate: a region inside a neatline. Small ringed nodes sit where the rules meet, as on a
+ * printed chart's frame.
+ */
+.plate {
+  position: relative;
+  border: 1px solid var(--rule);
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, var(--ground) 0 1.6px, var(--rule-strong) 2px 3px, transparent 3.4px) top left / 7px 7px no-repeat,
+    radial-gradient(circle at center, var(--ground) 0 1.6px, var(--rule-strong) 2px 3px, transparent 3.4px) top right / 7px 7px no-repeat,
+    radial-gradient(circle at center, var(--ground) 0 1.6px, var(--rule-strong) 2px 3px, transparent 3.4px) bottom left / 7px 7px no-repeat,
+    radial-gradient(circle at center, var(--ground) 0 1.6px, var(--rule-strong) 2px 3px, transparent 3.4px) bottom right / 7px 7px no-repeat;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* An index entry: a name, a dotted leader, a measurement. */
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+  min-width: 0;
+}
+
+.entry > .leader {
+  flex: 1 1 1.5em;
+  min-width: 1.5em;
+  border-bottom: 1px dotted var(--rule-strong);
+  transform: translateY(-0.28em);
+}
+
+/* ------------------------------------------------------------------- tables */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.table th {
+  padding: 0 0 0.7rem;
+  text-align: left;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.82rem 0;
+  border-top: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+
+/* A cell beside a row's name is inset like the rest, so it starts where its column head does. */
+.table th + th,
+.table td + td,
+.table th + td {
+  padding-left: 1.4rem;
+}
+
+/* Figures in columns are set in the measurement face, where every digit and point has one width. */
+.table .num {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.table th.num {
+  font-family: var(--sans);
+  font-size: 0.69rem;
+}
+
+/* A column of money is headed by the token itself: its mark and its name, in its own letters. */
+.table thead th [data-mark] {
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+}
+
+.table tbody tr {
+  transition: background-color 0.15s var(--ease);
+}
+
+/* Positioned, so that an absolutely placed child (a screen-reader label inside a link, say)
+   scrolls with the table instead of widening the page. */
+.scroll-x {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* -------------------------------------------------------------------- layout */
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 1240px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  background: var(--text);
+  color: var(--ground);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s var(--ease);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

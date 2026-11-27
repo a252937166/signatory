@@ -1,0 +1,31 @@
+{
+  "name": "signatory",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "typecheck": "pnpm -r typecheck",
+    "test:core": "pnpm --filter @signatory/core test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "example:verify": "pnpm --filter @signatory/scripts example:verify",
+    "example:account": "pnpm --filter @signatory/scripts example:account",
+    "example:pay": "pnpm --filter @signatory/scripts example:pay",
+    "example:run": "pnpm --filter @signatory/scripts example:run"
+  },
+  "devDependencies": {
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "^0.7.1",
+    "@scure/bip32": "^2.4.0",
+    "@scure/bip39": "^2.4.0",
+    "@types/node": "^26.6.6",
+    "prettier": "3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "viem": "^2.58.4"
+  }
+}

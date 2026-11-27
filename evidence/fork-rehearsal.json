@@ -1,0 +1,276 @@
+{
+  "network": {
+    "name": "Aevum fork (local)",
+    "chainId": 440050,
+    "rehearsal": true
+  },
+  "generatedAt": "2026-11-23T12:17:33.439Z",
+  "run": "R4",
+  "signer": {
+    "kind": "qday-pqc-sdk",
+    "algorithm": "ML-DSA-65",
+    "liboqs": "0.16.0",
+    "nistLevel": 3,
+    "publicKeyBytes": 1952,
+    "sdk": "github.com/qday-io/qday-pqc-sdk@v0.0.2-0.20261117162223-d702532021f0",
+    "signatureBytes": 3309
+  },
+  "contracts": {
+    "verifier": "0x3066c6fff86d50FcEC743A6CD9f363e710919919",
+    "factory": "0xd7e82075b1E3B955dB76FcEf8B88d7Bb6Dee8c52",
+    "checkout": "0xda42197CdffB52f4A870A20f3ABD917AaCD9a035",
+    "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "merchant": "0x071b3f4f8c8A137448440891D3f3704BDB5e0eA6"
+  },
+  "account": {
+    "address": "0x1D75D024A5E46206547117CA6F4B401Ae6be981C",
+    "keyHash": "0x956f0cf2e7894a362a09e8c39757aa669bf1f94b8fb2f2de526ffead56ef5e71",
+    "brake": "0xC7c1475c7c841c9E2DAca46d8E08Bc3e993255cC",
+    "salt": "0x8197e77d19af7a5678cd549f876b13f4b8878a36ab29f6de11d130cef4c0625c",
+    "publicKeyBytes": 1952
+  },
+  "totals": {
+    "merchantReceived": "0.65 tUSD8",
+    "postQuantumChecks": 3,
+    "paymentsSettled": 4,
+    "rejectedOnChain": 5,
+    "relayerGasSpent": "0.01320122 tQDAY"
+  },
+  "steps": [
+    {
+      "id": "create",
+      "title": "Create the account",
+      "what": "The factory writes the 1,952-byte ML-DSA-65 public key on-chain and creates the account at the address derived from it. No ECDSA owner exists.",
+      "expected": "success",
+      "tx": {
+        "hash": "0x797ea7b11f2cb9ac17f7dc10df4b267d44e9c2717221a9e0018d799ccc16cf27",
+        "status": "success",
+        "gasUsed": "625593",
+        "blockNumber": "3912128",
+        "url": "https://explorer-test.qday.info/tx/0x797ea7b11f2cb9ac17f7dc10df4b267d44e9c2717221a9e0018d799ccc16cf27"
+      }
+    },
+    {
+      "id": "fund",
+      "title": "Fund the account",
+      "what": "An ordinary tUSD8 transfer of 0.65 tUSD8 from the project's faucet-funded wallet. Self-funded demo money.",
+      "expected": "success",
+      "tx": {
+        "hash": "0xd49cf1a0350db754da488412eeb68c58dca25f56d5e49b28343534b01502b6d6",
+        "status": "success",
+        "gasUsed": "62383",
+        "blockNumber": "3912129",
+        "url": "https://explorer-test.qday.info/tx/0xd49cf1a0350db754da488412eeb68c58dca25f56d5e49b28343534b01502b6d6"
+      },
+      "checks": {
+        "account balance": "0.65 tUSD8"
+      }
+    },
+    {
+      "id": "inv-1001",
+      "title": "INV-R4-1001: pay one bill",
+      "what": "One ML-DSA-65 signature authorizes exactly two calls: approve 0.1 tUSD8 to Checkout, and Checkout.pay for this order. The account verifies the signature on-chain, then makes the calls.",
+      "expected": "success",
+      "tx": {
+        "hash": "0x5dc96d4193bdd8e78fd80007af7003ff0c5e65ded12afd4e0fefb7e1dd5fd24b",
+        "status": "success",
+        "gasUsed": "3907743",
+        "blockNumber": "3912130",
+        "url": "https://explorer-test.qday.info/tx/0x5dc96d4193bdd8e78fd80007af7003ff0c5e65ded12afd4e0fefb7e1dd5fd24b"
+      },
+      "checks": {
+        "Checkout order payer": "0x1D75D024A5E46206547117CA6F4B401Ae6be981C",
+        "Checkout order amount": "0.1 tUSD8",
+        "payer is the account": "true"
+      }
+    },
+    {
+      "id": "approve-run",
+      "title": "Approve a run of three bills with one signature",
+      "what": "One ML-DSA-65 signature over the Merkle root of three payment lines (INV-R4-1002 0.2, INV-R4-1003 0.3, INV-R4-1004 0.05). The contract rebuilds the root and the 0.55 total from the lines. Nothing moves yet.",
+      "expected": "success",
+      "tx": {
+        "hash": "0xe976a70bb8ace0badb24a1a2c15431f23f0d429fda6f788597e388ee9b2dc9d3",
+        "status": "success",
+        "gasUsed": "3969637",
+        "blockNumber": "3912131",
+        "url": "https://explorer-test.qday.info/tx/0xe976a70bb8ace0badb24a1a2c15431f23f0d429fda6f788597e388ee9b2dc9d3"
+      },
+      "checks": {
+        "root": "0x49b3ff304f215e08ddf75c94fd663ecc0f43299c1987dbf69fa1b38c668f9a69",
+        "merchant received so far": "0.1 tUSD8"
+      }
+    },
+    {
+      "id": "tamper",
+      "title": "INV-R4-1002 rewritten to pay someone else",
+      "what": "The approved line with its payee changed to an attacker's address, submitted with the genuine Merkle proof. The token asks the account; the account says no.",
+      "expected": "reverted",
+      "reason": "FiatTokenV2: invalid signature",
+      "tx": {
+        "hash": "0xb24a55f6e658ed2c6e88743a035253afd415ec4bb803cce4ea4a42c3b5543489",
+        "status": "reverted",
+        "gasUsed": "70627",
+        "blockNumber": "3912132",
+        "url": "https://explorer-test.qday.info/tx/0xb24a55f6e658ed2c6e88743a035253afd415ec4bb803cce4ea4a42c3b5543489"
+      },
+      "checks": {
+        "attacker balance": "0 tUSD8"
+      }
+    },
+    {
+      "id": "pin-1002",
+      "title": "INV-R4-1002: show the line belongs to the approved run",
+      "what": "Checkout only takes a 65-byte (v, r, s) signature, too small for a Merkle proof. `pin` records that this digest is a line of the approved run. It needs no signature and grants nothing new.",
+      "expected": "success",
+      "tx": {
+        "hash": "0xc8c559162434ec007ef83111b3fdd2276decabfa6a1075a57948270785f5ac57",
+        "status": "success",
+        "gasUsed": "61320",
+        "blockNumber": "3912133",
+        "url": "https://explorer-test.qday.info/tx/0xc8c559162434ec007ef83111b3fdd2276decabfa6a1075a57948270785f5ac57"
+      }
+    },
+    {
+      "id": "inv-1002",
+      "title": "INV-R4-1002: settle through the organizers' Checkout",
+      "what": "The starter kit's unmodified Checkout.payWithAuthorization, called with v, r and s all zero. tUSD8 asks the account whether the authorization is valid; the account recognizes the pinned line. No post-quantum check happens here: that was paid for once, at approval.",
+      "expected": "success",
+      "tx": {
+        "hash": "0x44a5409862ad9efa0a0132a07e081996b201a291ace5d2796ea2deb564e94b1b",
+        "status": "success",
+        "gasUsed": "156160",
+        "blockNumber": "3912134",
+        "url": "https://explorer-test.qday.info/tx/0x44a5409862ad9efa0a0132a07e081996b201a291ace5d2796ea2deb564e94b1b"
+      },
+      "checks": {
+        "Checkout order payer": "0x1D75D024A5E46206547117CA6F4B401Ae6be981C",
+        "Checkout order amount": "0.2 tUSD8",
+        "merchant received so far": "0.3 tUSD8"
+      }
+    },
+    {
+      "id": "pin-1003",
+      "title": "INV-R4-1003: show the line belongs to the approved run",
+      "what": "Checkout only takes a 65-byte (v, r, s) signature, too small for a Merkle proof. `pin` records that this digest is a line of the approved run. It needs no signature and grants nothing new.",
+      "expected": "success",
+      "tx": {
+        "hash": "0x434f41987727c2519e8ce0c745cf0f8875d0b51c2ec9885cff078acf990718d1",
+        "status": "success",
+        "gasUsed": "61319",
+        "blockNumber": "3912135",
+        "url": "https://explorer-test.qday.info/tx/0x434f41987727c2519e8ce0c745cf0f8875d0b51c2ec9885cff078acf990718d1"
+      }
+    },
+    {
+      "id": "inv-1003",
+      "title": "INV-R4-1003: settle through the organizers' Checkout",
+      "what": "The starter kit's unmodified Checkout.payWithAuthorization, called with v, r and s all zero. tUSD8 asks the account whether the authorization is valid; the account recognizes the pinned line. No post-quantum check happens here: that was paid for once, at approval.",
+      "expected": "success",
+      "tx": {
+        "hash": "0x6b74c1277901fd633aa76e5ae9cd70276fe180ee607007ab142b8cd228115597",
+        "status": "success",
+        "gasUsed": "156160",
+        "blockNumber": "3912136",
+        "url": "https://explorer-test.qday.info/tx/0x6b74c1277901fd633aa76e5ae9cd70276fe180ee607007ab142b8cd228115597"
+      },
+      "checks": {
+        "Checkout order payer": "0x1D75D024A5E46206547117CA6F4B401Ae6be981C",
+        "Checkout order amount": "0.3 tUSD8",
+        "merchant received so far": "0.6 tUSD8"
+      }
+    },
+    {
+      "id": "replay-pay",
+      "title": "INV-R4-1002 submitted a second time",
+      "what": "The same order again. Checkout refuses it, and tUSD8 has already burned the authorization's nonce.",
+      "expected": "reverted",
+      "reason": "AlreadyPaid(0x494e562d52342d31303032000000000000000000000000000000000000000000)",
+      "tx": {
+        "hash": "0x5967ae66de27877f38d39bf500536a21e0740bd7166cd03b7468ab748e52d245",
+        "status": "reverted",
+        "gasUsed": "25316",
+        "blockNumber": "3912137",
+        "url": "https://explorer-test.qday.info/tx/0x5967ae66de27877f38d39bf500536a21e0740bd7166cd03b7468ab748e52d245"
+      },
+      "checks": {
+        "token nonce used": "true"
+      }
+    },
+    {
+      "id": "replay-approval",
+      "title": "The signed approval submitted a second time",
+      "what": "The same run, the same valid signature. The account has seen this root.",
+      "expected": "reverted",
+      "reason": "RunAlreadyApproved(0x49b3ff304f215e08ddf75c94fd663ecc0f43299c1987dbf69fa1b38c668f9a69)",
+      "tx": {
+        "hash": "0xbe950d2ac194bd23970e0537515803f61ad0c51ca0f56c87ad13ffc3b2a11074",
+        "status": "reverted",
+        "gasUsed": "112633",
+        "blockNumber": "3912138",
+        "url": "https://explorer-test.qday.info/tx/0xbe950d2ac194bd23970e0537515803f61ad0c51ca0f56c87ad13ffc3b2a11074"
+      }
+    },
+    {
+      "id": "stop",
+      "title": "INV-R4-1004: stop payment",
+      "what": "The brake is an ordinary ECDSA key. It signs a stop for this one line and a relayer submits it. That key can stop payments and freeze the account; it cannot pay anyone.",
+      "expected": "success",
+      "tx": {
+        "hash": "0xdab93551121105f157199e470eafb8c145e58d6a714ce5153b6707f77ef7b3d5",
+        "status": "success",
+        "gasUsed": "56493",
+        "blockNumber": "3912139",
+        "url": "https://explorer-test.qday.info/tx/0xdab93551121105f157199e470eafb8c145e58d6a714ce5153b6707f77ef7b3d5"
+      }
+    },
+    {
+      "id": "stopped-line",
+      "title": "INV-R4-1004 submitted after the stop",
+      "what": "A line of an approved run with a valid proof, but stopped. It does not settle.",
+      "expected": "reverted",
+      "reason": "FiatTokenV2: invalid signature",
+      "tx": {
+        "hash": "0xabd59c2f1c853571df6548f693710eb6c5e0a36b311985007b57d2219c2157ad",
+        "status": "reverted",
+        "gasUsed": "62743",
+        "blockNumber": "3912140",
+        "url": "https://explorer-test.qday.info/tx/0xabd59c2f1c853571df6548f693710eb6c5e0a36b311985007b57d2219c2157ad"
+      }
+    },
+    {
+      "id": "inline",
+      "title": "INV-R4-1004-R: pay directly on the token",
+      "what": "A transaction to the tUSD8 contract itself, carrying a 3,309-byte ML-DSA-65 signature where an ECDSA signature would normally go. tUSD8 asks the account (ERC-1271), the account runs the verifier, the money moves. No wrapper contract touches the funds.",
+      "expected": "success",
+      "tx": {
+        "hash": "0x273270377f6a888fabc9cdc288f46c99d38cde7f50d0218e9fad34b6851b1eb6",
+        "status": "success",
+        "gasUsed": "3872026",
+        "blockNumber": "3912141",
+        "url": "https://explorer-test.qday.info/tx/0x273270377f6a888fabc9cdc288f46c99d38cde7f50d0218e9fad34b6851b1eb6"
+      },
+      "checks": {
+        "merchant received so far": "0.65 tUSD8"
+      }
+    },
+    {
+      "id": "ecdsa-attack",
+      "title": "An ECDSA key tries to spend from the account",
+      "what": "A correctly formed EIP-3009 authorization for the account's remaining balance, signed with an ECDSA key. The account has no ECDSA owner, so no ECDSA key, stolen or computed, can authorize anything.",
+      "expected": "reverted",
+      "reason": "FiatTokenV2: invalid signature",
+      "tx": {
+        "hash": "0x6b2fe84235c945c4291918bf94bff595f95fe3faac6c9f9b53f406c3dbb35a52",
+        "status": "reverted",
+        "gasUsed": "63450",
+        "blockNumber": "3912143",
+        "url": "https://explorer-test.qday.info/tx/0x6b2fe84235c945c4291918bf94bff595f95fe3faac6c9f9b53f406c3dbb35a52"
+      },
+      "checks": {
+        "account balance after": "0.01 tUSD8",
+        "attacker balance": "0 tUSD8"
+      }
+    }
+  ]
+}

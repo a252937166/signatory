@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      # The contract tests sign with a real ML-DSA-65 key through test/ffi/pq.mjs.
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        run: cd contracts && forge build --sizes
+      - name: Shanghai opcode check
+        run: node tools/check-shanghai.mjs contracts/out
+      - name: Contract tests (upstream ML-DSA-65 vectors, account, Checkout)
+        run: cd contracts && forge test --no-match-path 'test/fork/*' -vv
+      - name: Fork tests (real tUSD8 on Aevum)
+        # Uses the public RPC; a network failure should not block a pull request.
+        continue-on-error: true
+        run: cd contracts && forge test --match-path 'test/fork/*' --fork-url https://rpc-test.qday.info -vv
+      - name: The contracts on Aevum were created from this source
+        continue-on-error: true
+        run: pnpm --filter @signatory/scripts verify
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r typecheck
+      - run: pnpm format:check
+      - name: Core tests (Merkle tree, references, digests, key derivation)
+        run: pnpm --filter @signatory/core test
+      - run: pnpm build
+
+  signer:
+    # Builds the command-line signer on QDay's Go SDK and checks it against the browser
+    # implementation and the verifier deployed on Aevum.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: make signer
+      - name: SDK, browser signer and on-chain verifier agree
+        continue-on-error: true
+        run: make compat

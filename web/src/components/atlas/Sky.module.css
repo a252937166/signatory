@@ -1,0 +1,57 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--mono);
+  touch-action: pan-y;
+}
+
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.keyLabel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* The key is named as its rings are drawn, a moment into the plotting of the plate. */
+@media (prefers-reduced-motion: no-preference) {
+  .keyLabel {
+    animation: named 0.7s var(--ease) 0.25s both;
+  }
+
+  @keyframes named {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.readout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 8px 4px;
+  background: var(--ground);
+  border: 1px solid var(--signal);
+  border-radius: 2px;
+  color: var(--signal);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  white-space: pre;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s var(--ease);
+}
+
+.readout[data-on="true"] {
+  opacity: 1;
+}

@@ -1,0 +1,59 @@
+/*
+ * QDay's logo and the token's mark. They are not this atlas's ink: each keeps the colours its
+ * owner publishes, and they appear only where the network or the money is being named.
+ */
+
+/* One of QDay's two published colours: white on the night chart, QDay's blue on paper. */
+.logo {
+  display: block;
+  flex: none;
+  fill: #fff;
+}
+
+:global(.desk) .logo {
+  fill: #0055ff;
+}
+
+.disc,
+.coin {
+  display: block;
+  flex: none;
+}
+
+/* The mark is a shield, not a square: it is fitted, never stretched. */
+.coin {
+  object-fit: contain;
+  user-select: none;
+}
+
+/*
+ * A mark and the name it belongs to, set in a sentence: they stay on one line and on the text's
+ * own baseline, and the name is in the first tone so the pair reads as one object.
+ */
+.named {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  /* A name keeps its own letters, even in a column head set in capitals. */
+  text-transform: none;
+}
+
+.named[data-quiet] {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.named > .disc,
+.named > .coin {
+  display: inline-block;
+  width: 1.12em;
+  height: 1.12em;
+  margin-right: 0.34em;
+  /* Centred on the capitals beside it. */
+  vertical-align: -0.2em;
+}
+
+/* The shield is narrower than it is tall, so it sits a little closer to its name. */
+.named > .coin {
+  margin-right: 0.24em;
+}

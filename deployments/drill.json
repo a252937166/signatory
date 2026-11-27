@@ -1,0 +1,15 @@
+{
+  "account": "0x89668E1BB01d13300cC3416FA2E65c8D8E57812d",
+  "wallet": "0x9E07eDc49888114cd07bb8122229848993E7EF29",
+  "attacker": "0x0EA0bC7277A18b4f08d44101E9f9cD314131B527",
+  "brake": "0xC7c1475c7c841c9E2DAca46d8E08Bc3e993255cC",
+  "approvals": [
+    {
+      "tag": "2611231",
+      "root": "0x5361b3fca56f59fb9ec3bcf176733162141e475eb5b785c2b1fe9c00f2823aa9",
+      "bills": 96,
+      "tx": "0xd2a6c7a5dda41cc2bd1c6fab8e29a345778bd4c948711044b521a51374b037a3",
+      "gasUsed": "4852039"
+    }
+  ]
+}

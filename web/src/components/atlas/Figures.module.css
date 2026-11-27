@@ -1,0 +1,442 @@
+.figure {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.star {
+  fill: var(--star);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.2;
+}
+
+.refused {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.3;
+}
+
+.link {
+  stroke: var(--rule-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 5;
+}
+
+.answer {
+  fill: none;
+  stroke: var(--star);
+  stroke-width: 1.2;
+}
+
+.arrow {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.2;
+}
+
+.linkLabel {
+  fill: var(--text-2);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.order {
+  fill: var(--amber);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.objectName {
+  fill: var(--text);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.objectNote {
+  fill: var(--text-3);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.axis {
+  fill: var(--text-3);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.axisTitle {
+  fill: var(--text-3);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The record chart has three drawings, for wide, middling and narrow screens; one is shown. */
+.medium,
+.compact {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .wide {
+    display: none;
+  }
+
+  .medium {
+    display: block;
+  }
+}
+
+@media (max-width: 520px) {
+  .medium {
+    display: none;
+  }
+
+  .compact {
+    display: block;
+  }
+}
+
+/* Two charts side by side, each with its caption. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.pair figure {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.pair svg {
+  width: 100%;
+  max-width: 538px;
+  height: auto;
+  overflow: visible;
+}
+
+.pair figcaption {
+  max-width: 34ch;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.pair figcaption :global(.name) {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The call path as a list, for screens too narrow for the chart. */
+.pathList {
+  display: none;
+  counter-reset: step;
+  border-top: 1px solid var(--rule);
+}
+
+.pathList li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.pathList li::before {
+  content: counter(step);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: var(--amber);
+}
+
+.pathList :global(.name) {
+  font-size: 1.24rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Below this the chart would be drawn under four-fifths of life size; the list says the same thing. */
+@media (max-width: 960px) {
+  .pathList {
+    display: grid;
+  }
+
+  .pathChart {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ plotting */
+
+/*
+ * A figure is drawn when it is first seen (usePlot sets data-plot). At rest everything is simply
+ * there, which is also what a visitor without scripts or with reduced motion gets. While a figure
+ * waits its marks are withheld, and on run each is drawn in the order it means.
+ */
+
+.plotted {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-plot="wait"] .plotted,
+[data-plot="wait"] .drawn,
+[data-plot="wait"] .link,
+[data-plot="wait"] .late,
+[data-plot="wait"] .answer,
+[data-plot="wait"] .answered,
+[data-plot="wait"] .verified {
+  opacity: 0;
+}
+
+/* A transaction is plotted: its disc opens from a point. Each follows the one before it. */
+[data-plot="run"] .plotted {
+  animation: plot 0.42s var(--ease) calc(var(--n, 0) * var(--pace, 11ms) + var(--lead, 0s)) both;
+}
+
+/* A ring is drawn along its stroke (these carry pathLength 1). */
+[data-plot="run"] .drawn {
+  stroke-dasharray: 1;
+  animation: draw 0.45s var(--ease) var(--at, 0s) both;
+}
+
+/* Plate III: the calls are made in order. */
+[data-plot="run"] .link {
+  animation: appear 0.3s var(--ease) var(--at) both;
+}
+
+[data-plot="run"] .late {
+  animation: appear 0.35s var(--ease) calc(var(--at) + 0.42s) both;
+}
+
+[data-plot="run"] .verified {
+  stroke-dasharray: 1;
+  animation: draw 0.5s var(--ease) 2.15s both;
+}
+
+[data-plot="run"] .answer {
+  stroke-dasharray: 1;
+  animation: draw 0.75s var(--ease) 2.55s both;
+}
+
+[data-plot="run"] .answered {
+  animation: appear 0.35s var(--ease) 3.15s both;
+}
+
+/* What the calls carry from the key to the verifier, in the ink of the call numbers. Only drawn
+   while they play. */
+.carried {
+  fill: var(--amber);
+  opacity: 0;
+}
+
+[data-plot="run"] .carried {
+  animation: carry 2.2s linear both;
+}
+
+@keyframes plot {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Key to token, a pause, token to account, a pause, account to verifier: 280 units a call. */
+@keyframes carry {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  6.8% {
+    opacity: 1;
+    transform: translateX(0);
+    animation-timing-function: var(--travel);
+  }
+
+  29.5% {
+    transform: translateX(280px);
+  }
+
+  36.4% {
+    transform: translateX(280px);
+    animation-timing-function: var(--travel);
+  }
+
+  59.1% {
+    transform: translateX(560px);
+  }
+
+  65.9% {
+    transform: translateX(560px);
+    animation-timing-function: var(--travel);
+  }
+
+  88.6% {
+    opacity: 1;
+    transform: translateX(840px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(840px);
+  }
+}
+
+.path {
+  display: grid;
+  gap: 4px;
+}
+
+.replay {
+  justify-self: end;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font-size: 0.84rem;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+  transition:
+    color 0.18s var(--ease),
+    text-decoration-color 0.18s var(--ease);
+}
+
+.replay:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------- reading */
+
+/* What the pointer is on, read out under the figure at reading size. */
+.record {
+  display: grid;
+  gap: 10px;
+}
+
+.reading {
+  min-height: 2.9em;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+.reading[data-on="true"] {
+  color: var(--text-2);
+}
+
+.reading a {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.reading :global(.figure) {
+  font-size: 0.92em;
+}
+
+.pair {
+  row-gap: 20px;
+}
+
+.pair .reading {
+  grid-column: 1 / -1;
+  min-height: 1.5em;
+}
+
+/* The area that answers to the pointer: wider than the mark it stands for. */
+.hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.lit {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.2;
+}
+
+.cursor {
+  stroke: var(--text-3);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.axis[data-on="true"] {
+  fill: var(--text);
+}
+
+@media (max-width: 960px) {
+  .replay {
+    display: none;
+  }
+}
+
+/* On paper nothing waits to be drawn. */
+@media print {
+  [data-plot] .plotted,
+  [data-plot] .drawn,
+  [data-plot] .link,
+  [data-plot] .late,
+  [data-plot] .answer,
+  [data-plot] .answered,
+  [data-plot] .verified {
+    opacity: 1 !important;
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .replay,
+  .reading {
+    display: none;
+  }
+}

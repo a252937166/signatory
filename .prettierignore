@@ -1,0 +1,20 @@
+# Formatting covers the TypeScript and CSS written for this project. Solidity is formatted by
+# forge and must not change once deployed (see contracts/foundry.toml); records are generated.
+node_modules
+.next
+/contracts
+/signer
+/tools
+/deployments
+/evidence
+/docs
+/web/.impeccable
+/web/brand
+/web/public
+/web/next-env.d.ts
+/scratchpad
+pnpm-lock.yaml
+*.md
+*.json
+*.yaml
+*.yml

@@ -1,0 +1,1695 @@
+/* The console: the atlas's desk edition. Standard controls, ruled panels, one constellation per run. */
+
+/*
+ * The account rail beside one work column. A running guide comes first in the document and sits
+ * at the head of the work column, so on a narrow screen it is the first thing on the page.
+ */
+.console {
+  display: grid;
+  grid-template-columns: 19.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 2.2vw, 28px) clamp(20px, 3vw, 44px);
+  padding: clamp(20px, 3vw, 40px) var(--gutter) clamp(40px, 6vw, 80px);
+}
+
+.console > .guide,
+.console > .work {
+  grid-column: 2;
+}
+
+.console > .rail {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.console[data-guided="true"] > .rail {
+  grid-row: 1 / span 2;
+}
+
+.loading,
+.empty {
+  padding: clamp(20px, 3vw, 40px) var(--gutter);
+  color: var(--text-3);
+  font-size: 0.95rem;
+}
+
+.empty {
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.work > .loading {
+  padding: 22px 0;
+}
+
+/* ------------------------------------------------------------- environment */
+
+/* Where the app runs and who pays the gas: one ruled line under the header, on every state of the page. */
+.env {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.84rem;
+  line-height: 1.3;
+}
+
+.env > div {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 10px clamp(14px, 2.2vw, 30px) 10px 0;
+}
+
+.env > div + div {
+  padding-left: clamp(14px, 2.2vw, 30px);
+  border-left: 1px solid var(--rule);
+}
+
+.env dt {
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.env dd {
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.env dd:global(.figure) {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------- start */
+
+/* The environment line stays under the header on a wide screen, and follows the page on a phone. */
+.first {
+  display: flex;
+  flex-direction: column;
+}
+
+.first > .env {
+  order: -1;
+}
+
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem);
+  gap: clamp(36px, 5vw, 64px);
+  /* The choice and the two buttons under it stay inside a laptop's first screen. */
+  padding: clamp(20px, 2.6vw, 40px) var(--gutter) clamp(48px, 8vw, 110px);
+}
+
+/* A compound word that must not break at its hyphen. */
+.together {
+  white-space: nowrap;
+}
+
+/* What a first visit will do, set beside the invitation on wide screens. */
+.route {
+  max-width: 30rem;
+}
+
+.route .fine {
+  margin-top: 14px;
+}
+
+.route a {
+  color: var(--text-2);
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.22em;
+}
+
+.route a:hover {
+  color: var(--text);
+}
+
+@media (min-width: 1100px) {
+  .start {
+    grid-template-columns: minmax(0, 44rem) minmax(0, 26rem);
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+
+.start :global(.prose) {
+  margin-top: clamp(16px, 2vw, 22px);
+  font-size: 1.1rem;
+}
+
+.start .fieldError {
+  margin-top: 14px;
+  max-width: 62ch;
+}
+
+/*
+ * Whose wallet funds the account: two ruled cells, one of them chosen. Each carries a ring; the
+ * one taken has its ring inked and a point inside it. Until a wallet of the visitor's own is
+ * connected there is nothing of theirs to choose, so that cell is a button that opens the list
+ * of wallets.
+ */
+.sourceLabel {
+  margin-top: clamp(18px, 2.2vw, 26px);
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.source {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 10px;
+  border-block: 1px solid var(--rule);
+}
+
+.source > label,
+.source > button {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  padding: 16px clamp(12px, 1.8vw, 24px) 17px 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease);
+}
+
+.source > * + * {
+  padding-left: clamp(12px, 1.8vw, 24px);
+  border-left: 1px solid var(--rule);
+}
+
+.source > label:hover,
+.source > button:hover {
+  background: color-mix(in srgb, var(--text) 3.5%, transparent);
+}
+
+.source > label:has(input:focus-visible),
+.source > button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* The ring is the control's boundary, so it takes the edge tone until the option is taken. */
+.source > * > svg {
+  margin-top: 6px;
+  color: var(--edge);
+  transition: color 0.18s var(--ease);
+}
+
+.source label[data-chosen="true"] > svg {
+  color: var(--text);
+}
+
+.source :global(.name) {
+  display: block;
+  font-size: 1.42rem;
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--text-2);
+  transition: color 0.18s var(--ease);
+}
+
+.source label[data-chosen="true"] :global(.name) {
+  color: var(--text);
+}
+
+.sourceText,
+.sourceNote {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* Shown only where the cells are too narrow to carry their own descriptions. */
+.sourceNote {
+  display: none;
+}
+
+/* The cell that opens the list of wallets: its name, and at the right what pressing it does. */
+.sourceAsk {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sourceGo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease);
+}
+
+.source > button:hover .sourceGo {
+  color: var(--text);
+}
+
+.source > button:hover :global(.onward) {
+  transform: translateX(3px);
+}
+
+/* A connected wallet, named by its mark and its address. */
+.sourceWallet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  margin-top: 9px;
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
+
+.sourceWallet :global(.figure) {
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.startActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(20px, 2.4vw, 28px);
+}
+
+/* The live demo cannot run: what is wrong, and the ways forward beside it. */
+.unavailable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  max-width: 46rem;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--signal);
+  background: var(--raised);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.unavailable > span:first-child {
+  flex: 1 1 20rem;
+  color: var(--signal);
+}
+
+/* What a connected wallet's balance pays for, when it is not all three bills, and the way to the demo wallet. */
+.funding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  max-width: 46rem;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--raised);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.funding > span:first-child {
+  flex: 1 1 20rem;
+}
+
+/* Recovering a test account from its words: there for whoever needs it, out of everyone else's way. */
+.recovery {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  color: var(--text-3);
+}
+
+.recovery summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.22em;
+  list-style: none;
+}
+
+.recovery summary::-webkit-details-marker {
+  display: none;
+}
+
+.recovery summary:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.recovery summary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.import {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.import label {
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.import textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  resize: vertical;
+  caret-color: var(--signal);
+}
+
+.import textarea:hover {
+  border-color: var(--text-3);
+}
+
+.import textarea:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.fieldError {
+  font-size: 0.86rem;
+  color: var(--signal);
+}
+
+.fine {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.start .fine {
+  margin-top: 18px;
+}
+
+/* ------------------------------------------------------------------- guide */
+
+/*
+ * The guided demo. Its route is six points on one rule, drawn the way a run's constellation is:
+ * a point is filled once its step is on the chain, the rule behind it is inked, and the point in
+ * hand is a ring being drawn.
+ */
+.guide {
+  padding: 20px clamp(16px, 2vw, 26px) 18px;
+  border: 1px solid var(--text);
+  background: var(--raised);
+}
+
+.guideHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.guideHead :global(.heading) {
+  margin-right: auto;
+}
+
+/* How long the guide has run: the words are read, the figure is measured. */
+.clock {
+  margin-right: 4px;
+  font-size: 0.86rem;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.clock :global(.figure) {
+  font-size: 0.92em;
+  color: var(--text-2);
+}
+
+.course {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 26px;
+}
+
+.course li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 15px 14px 0 0;
+  border-top: 1px solid var(--rule-strong);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text-3);
+  transition: border-color 0.5s var(--ease);
+}
+
+/* The point sits on the rule and breaks it. */
+.course li > svg {
+  position: absolute;
+  top: -8.5px;
+  left: -1px;
+  box-sizing: content-box;
+  padding-right: 6px;
+  background: var(--raised);
+  color: var(--text-3);
+}
+
+.course strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+
+.course li[data-state="done"] {
+  border-top-color: var(--text);
+  color: var(--text-2);
+}
+
+.course li[data-state="done"] > svg {
+  color: var(--text);
+}
+
+/* The step in hand is the annotation ink's: a mark in a sequence, not a refusal. */
+.course li[data-state="working"] > svg {
+  color: var(--amber);
+}
+
+.course li[data-state="done"] strong,
+.course li[data-state="working"] strong {
+  color: var(--text);
+}
+
+.course li:last-child {
+  border-top-color: transparent;
+}
+
+.course :global(.figure) {
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.course a {
+  color: inherit;
+}
+
+/* The rule runs the panel's width; the sentence under it keeps a reading measure. */
+.guideNow {
+  min-height: 3.1em;
+  margin-top: 20px;
+  padding: 14px max(0px, 100% - 74ch) 0 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* A finished step's transaction, in words, and under it the gas it used: a detail, not the link. */
+.gas {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+/*
+ * The bill the guide paid, as a receipt: what was paid, to whom and how much on one line, the
+ * route under it, then the way to Aevum's record with the gas beside it as a detail.
+ */
+.receipt {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+}
+
+.receipt > svg {
+  margin-top: 5px;
+  color: var(--text);
+}
+
+.receipt p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.receipt p + p {
+  margin-top: 3px;
+}
+
+.receipt .receiptHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  font-size: 1.02rem;
+  color: var(--text);
+}
+
+.receiptHead strong {
+  font-weight: 600;
+}
+
+.receiptHead :global(.figure) {
+  font-size: 0.86em;
+}
+
+.receipt .receiptFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-top: 8px;
+}
+
+.receiptFoot a {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.receiptFoot > span {
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+/* Ways forward when the live demo cannot run, under the sentence that says so. */
+.guideAway {
+  margin-top: 12px;
+}
+
+/*
+ * What is left to do after the guide, as an ordered list of rows: each says what to try on which
+ * invoice, carries its control at the right while there is something to do, and keeps its result
+ * under it. Only the next one carries the principal action.
+ */
+.exercises {
+  display: grid;
+  margin-top: 8px;
+}
+
+.exercises li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.exercises li:last-child {
+  padding-bottom: 2px;
+}
+
+.exercises li > svg {
+  margin-top: 3px;
+  color: var(--text-3);
+}
+
+.exercises li[data-next="true"] > svg,
+.exercises li[data-done="true"] > svg {
+  color: var(--text);
+}
+
+.exercises li > button {
+  align-self: center;
+}
+
+.exerciseText {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.exercises li[data-done="true"] .exerciseText {
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.exerciseText :global(.figure) {
+  font-size: 0.88em;
+  font-weight: 400;
+}
+
+.exerciseResult {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* On a phone an exercise's control goes under what it does. */
+@media (max-width: 520px) {
+  .exercises li {
+    grid-template-columns: 16px minmax(0, 1fr);
+  }
+
+  .exercises li > button {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 6px;
+  }
+}
+
+/* Where the guide's links land. */
+.runs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.runs,
+.brake,
+.panel {
+  scroll-margin-top: 18px;
+}
+
+/* -------------------------------------------------------------------- rail */
+
+.rail {
+  position: sticky;
+  top: 18px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--rule);
+  background: var(--raised);
+}
+
+.address {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.address :global(.figure) {
+  font-size: 1em;
+}
+
+.balance {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-size: 3.1rem;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+
+/* What the figure counts: the token's mark standing on the figure's baseline, and its name. */
+.balance .unit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.badge[data-tone="stop"] {
+  color: var(--signal);
+}
+
+.facts {
+  display: grid;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1.9;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.facts dd {
+  display: grid;
+  gap: 1px;
+  font-size: 0.98rem;
+}
+
+.facts small {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.brake {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.words {
+  margin-top: 14px;
+  font-size: 0.84rem;
+  color: var(--text-3);
+}
+
+.words summary {
+  cursor: pointer;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.22em;
+  list-style: none;
+}
+
+.words summary::-webkit-details-marker {
+  display: none;
+}
+
+.words summary:hover {
+  color: var(--text);
+}
+
+.words p {
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.words p:first-of-type:global(.figure) {
+  padding: 10px 12px;
+  border: 1px dashed var(--rule-strong);
+  color: var(--text);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  word-spacing: 0.25em;
+}
+
+.words > button,
+.words .pairActions {
+  margin-top: 12px;
+}
+
+/* A placeholder for a figure still being read: a still tint. Nothing on these pages pulses. */
+.skeleton {
+  display: inline-block;
+  height: 0.9em;
+  border-radius: 2px;
+  background: var(--ground-deep);
+}
+
+/* -------------------------------------------------------------------- work */
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.2vw, 28px);
+  min-width: 0;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--raised);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.notice[data-tone="error"] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.notice[data-tone="done"] {
+  border-color: var(--text);
+}
+
+/* A transaction that is out, or one whose state Aevum cannot be asked about just now: neither has
+   failed, so neither takes the signal ink; that is kept for a transaction that was mined and reverted. */
+.notice[data-tone="pending"],
+.notice[data-tone="unknown"] {
+  border-color: var(--rule-strong);
+  color: var(--text-2);
+}
+
+.notice[data-tone="pending"] > svg {
+  color: var(--amber);
+}
+
+/* A notice's state glyph sits on its first line. */
+.notice > svg {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.notice > span {
+  flex: 1 1 16rem;
+}
+
+/* A pair of answers at the end of a notice that has asked something. */
+.notice .pairActions {
+  margin-left: auto;
+}
+
+.dismiss {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.84rem;
+  color: var(--text-3);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  color: var(--text);
+}
+
+.panel {
+  padding: 22px clamp(16px, 2vw, 26px) 20px;
+  border: 1px solid var(--rule);
+  background: var(--raised);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: 18px;
+}
+
+.panelHead .fine {
+  max-width: 44ch;
+  text-align: right;
+}
+
+.panelFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.panelFoot p {
+  flex: 1 1 18rem;
+  max-width: 56ch;
+}
+
+.panelFoot[hidden],
+.aside[hidden] {
+  display: none;
+}
+
+.pairActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.steps {
+  display: grid;
+  counter-reset: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.steps li > svg {
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.steps li[data-state="open"] > svg {
+  color: var(--text-3);
+}
+
+.steps strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.steps li > div {
+  max-width: 66ch;
+}
+
+/* ------------------------------------------------------------------ tables */
+
+.lines td {
+  white-space: nowrap;
+}
+
+/* The payee may run to two lines, so that a row's state and its actions always fit beside it. */
+/* The token beside a row's amount: only where the rows are stacked and the column head is gone. */
+.rowUnit {
+  display: none;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
+
+.lines td.payee {
+  white-space: normal;
+  min-width: 9rem;
+}
+
+/* So may a bill's due date, which is a phrase before approval and a time after it. */
+.lines td.due {
+  white-space: normal;
+  min-width: 5.5rem;
+}
+
+.lines tbody tr:hover {
+  background: color-mix(in srgb, var(--text) 3.5%, transparent);
+}
+
+.lines tr[data-status="stopped"] td,
+.lines tr[data-status="expired"] td,
+.lines tr[data-status="canceled"] td {
+  color: var(--text-3);
+}
+
+.check {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--text);
+  vertical-align: -3px;
+  cursor: pointer;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+/* The glyph keeps its width when the column is squeezed; without this it shrinks to nothing. */
+.state svg {
+  flex: none;
+}
+
+.state[data-status="scheduled"],
+.state[data-status="expired"],
+.state[data-status="canceled"] {
+  color: var(--text-3);
+}
+
+.state[data-status="closed"] {
+  color: var(--text-2);
+}
+
+.state[data-status="closed"] svg {
+  color: var(--amber);
+}
+
+.state[data-status="stopped"] {
+  color: var(--signal);
+}
+
+.rowActions {
+  width: 1%;
+  text-align: right;
+}
+
+.rowActions button + button {
+  margin-left: 8px;
+}
+
+/* A line whose payment or stop is out: said where its button was, until the receipt is in. */
+.rowPending {
+  display: inline-block;
+  padding: 0 4px;
+  font-size: 0.84rem;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.rowPending + .rowPending,
+.rowPending + button,
+button + .rowPending {
+  margin-left: 8px;
+}
+
+/* A paid or canceled line's own transaction, where its controls were. */
+.rowLink {
+  font-size: 0.86rem;
+}
+
+.rowLink a {
+  color: var(--text-2);
+}
+
+.rowLink a:hover {
+  color: var(--text);
+}
+
+/* -------------------------------------------------------------------- runs */
+
+.run {
+  padding: 22px clamp(16px, 2vw, 26px) 16px;
+  border: 1px solid var(--rule);
+  background: var(--raised);
+}
+
+.runHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: center;
+  gap: 16px 32px;
+  margin-bottom: 16px;
+}
+
+.runMeta {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 58ch;
+}
+
+.runFoot {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+
+.constellation {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.constellation line {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.constellation line[data-status="stopped"],
+.constellation line[data-status="expired"],
+.constellation line[data-status="canceled"] {
+  stroke-dasharray: 2 4;
+}
+
+.constellation [data-role="approval"] {
+  fill: var(--star);
+}
+
+.constellation [data-role="approval-ring"] {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.2;
+}
+
+.constellation [data-role="body"] {
+  fill: var(--raised);
+  stroke: var(--star);
+  stroke-width: 1.3;
+  transition: fill 0.4s var(--ease);
+}
+
+.constellation [data-status="paid"] [data-role="body"] {
+  fill: var(--star);
+}
+
+.constellation [data-status="scheduled"] [data-role="body"] {
+  stroke-dasharray: 2 2.6;
+}
+
+.constellation [data-status="stopped"] [data-role="body"],
+.constellation [data-status="expired"] [data-role="body"],
+.constellation [data-status="canceled"] [data-role="body"] {
+  stroke: var(--text-3);
+}
+
+.constellation [data-role="stop"] {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.3;
+}
+
+/* ------------------------------------------------------------------ review */
+
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.signed {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.signed svg {
+  flex: none;
+  transform: translateY(2px);
+}
+
+.terms {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.terms > div {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.92rem;
+}
+
+.terms dt {
+  color: var(--text-3);
+}
+
+.terms dd {
+  overflow-wrap: anywhere;
+}
+
+.review .panelFoot {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+/* ------------------------------------------------------------------ probes */
+
+/* The heading is an italic with long descenders; the line under it needs the room. */
+.panel > :global(.name) + .fine {
+  margin-top: 14px;
+}
+
+.probes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 14px clamp(16px, 2.4vw, 32px);
+  margin-top: 16px;
+}
+
+.probes li {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  align-content: start;
+  min-height: 4.4rem;
+}
+
+.aside {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  max-width: 76ch;
+}
+
+.inlineAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.inlineAction:hover:not(:disabled) {
+  text-decoration-color: currentColor;
+}
+
+.inlineAction:disabled {
+  color: var(--text-3);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/*
+ * What Aevum answered an attempt to alter a payment, one line per question: the payment as
+ * approved, then the changed one. Only a contract's refusal takes the signal ink; a network that
+ * did not answer or a wallet that would not sign tested nothing, and says so in the second tone.
+ */
+.answers {
+  display: grid;
+  gap: 4px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.answers > span {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.answers svg {
+  margin-top: 1px;
+}
+
+.answers [data-tone="accepted"] {
+  color: var(--text);
+}
+
+.answers [data-tone="refused"],
+.answers [data-tone="alarm"] {
+  color: var(--signal);
+}
+
+.answers [data-tone="working"] {
+  color: var(--text-3);
+}
+
+.answers [data-tone="working"] svg {
+  color: var(--amber);
+}
+
+/* Below this the work column is too narrow for a run's row (reference, payee, date, amount, state
+   and two actions), so the account moves above it. */
+@media (max-width: 1180px) {
+  .console {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .console > .guide,
+  .console > .work,
+  .console > .rail,
+  .console[data-guided="true"] > .rail {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .rail {
+    position: static;
+  }
+
+  .runHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .constellation {
+    max-width: 26rem;
+  }
+}
+
+/* The route no longer fits across: it becomes a list, each step a row with its result beside it. */
+@media (max-width: 900px) {
+  .course {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+  }
+
+  .course li,
+  .course li[data-state="done"],
+  .course li:last-child {
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2px 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .course li > svg {
+    position: static;
+    align-self: center;
+    padding: 0;
+    background: none;
+  }
+
+  .course li > span {
+    text-align: right;
+  }
+
+  /* Each row is one line: the step, then its transaction with the gas beside it. */
+  .course .gas {
+    display: inline;
+    margin-left: 8px;
+  }
+}
+
+/* On a phone the two names are two short rows, and only the chosen one is described, under them. */
+@media (max-width: 640px) {
+  .source {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .source > label,
+  .source > button {
+    align-items: center;
+    padding: 11px 0 12px;
+  }
+
+  .source > * + * {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .source > * > svg {
+    margin-top: 0;
+  }
+
+  .source .sourceText,
+  .source .sourceWallet {
+    display: none;
+  }
+
+  .sourceNote {
+    display: block;
+    margin-top: 12px;
+  }
+}
+
+/* On a small phone the names are set a size down, so that "Connect wallet" fits beside its name on one line. */
+@media (max-width: 420px) {
+  .source :global(.name) {
+    font-size: 1.26rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .terms > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  /* The environment becomes two by two, each name over its value. */
+  .env {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .env > div,
+  .env > div + div {
+    display: grid;
+    gap: 1px;
+    padding: 8px 0;
+    border-left: 0;
+  }
+
+  .env > div:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Three cells: the third takes the second row to itself. */
+  .env > div:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .env > div:nth-child(even) {
+    padding-left: 14px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .env dd {
+    white-space: normal;
+  }
+
+  /* Here the line follows the page, so it is ruled above instead of below. */
+  .first > .env {
+    order: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 0;
+  }
+
+  .panelHead .fine {
+    text-align: left;
+  }
+}
+
+/* Below this a run's row (two actions beside its state) no longer fits across: at 761px it is still 3px too wide. */
+@media (max-width: 780px) {
+  .console {
+    padding-inline: clamp(12px, 4vw, 20px);
+  }
+
+  .lines thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .lines tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 14px;
+    padding: 13px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .lines td {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .lines td + td {
+    padding-left: 0;
+  }
+
+  /* A run's line: reference and amount, then payee, date, and the state beside its actions. */
+  .lines td:nth-child(1) {
+    grid-area: 1 / 1;
+  }
+
+  .lines td:nth-child(2),
+  .lines td:nth-child(3) {
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+  }
+
+  .lines td:nth-child(4) {
+    grid-area: 1 / 2;
+  }
+
+  .rowUnit {
+    display: inline;
+  }
+
+  .lines td:nth-child(5) {
+    grid-column: 1;
+    align-self: center;
+  }
+
+  .rowActions {
+    width: auto;
+    grid-column: 2;
+  }
+
+  /* The bills table opens with a checkbox column. */
+  .bills tr {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+  }
+
+  .bills td:nth-child(1) {
+    grid-area: 1 / 1 / span 3 / 2;
+  }
+
+  .bills td:nth-child(2) {
+    grid-area: 1 / 2;
+  }
+
+  .bills td:nth-child(3),
+  .bills td:nth-child(4) {
+    grid-area: auto / 2 / auto / -1;
+    font-size: 0.9rem;
+  }
+
+  .bills td:nth-child(5) {
+    grid-area: 1 / 3;
+    align-self: start;
+  }
+
+  .panelFoot .btn,
+  .pairActions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ------------------------------------------------------------------- motion */
+
+/*
+ * The console moves only to say that something happened: a notice arrives, a balance counts to
+ * its new value, the line that changed is marked for a moment, and a run approved while the page
+ * is open is plotted. A line and its star light each other under the pointer.
+ */
+
+.notice,
+.review,
+.guide {
+  animation: arrive 0.32s var(--ease);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.lines tbody tr[data-lit="true"] {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.lines tbody tr[data-changed="true"] {
+  animation: marked 1.8s var(--ease);
+}
+
+@keyframes marked {
+  from {
+    background-color: color-mix(in srgb, var(--amber) 24%, transparent);
+  }
+}
+
+.constellation line {
+  transition: stroke 0.15s var(--ease);
+}
+
+.constellation line[data-lit="true"] {
+  stroke: var(--text);
+}
+
+.constellation [data-role="reach"] {
+  fill: transparent;
+}
+
+.constellation [data-role="lit"] {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.2;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+
+.constellation g[data-lit="true"] [data-role="lit"] {
+  opacity: 1;
+}
+
+/* A stop is a ring drawn round its star. */
+.constellation [data-role="stop"] {
+  stroke-dasharray: 1;
+  animation: ring-in 0.5s var(--ease) both;
+}
+
+@keyframes ring-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* A run approved just now: the approval is ringed, a line is ruled to each bill, each star opens. */
+.run[data-fresh="true"] {
+  animation: arrive 0.45s var(--ease);
+}
+
+.run[data-fresh="true"] .constellation [data-role="approval-ring"] {
+  stroke-dasharray: 1;
+  animation: ring-in 0.6s var(--ease) 0.1s both;
+}
+
+.run[data-fresh="true"] .constellation line:not([data-status="stopped"], [data-status="expired"]) {
+  stroke-dasharray: 600;
+  animation: ruled 0.6s var(--ease) calc(0.3s + var(--n) * 0.12s) both;
+}
+
+.run[data-fresh="true"] .constellation [data-role="body"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: opened 0.4s var(--ease) calc(0.62s + var(--n) * 0.12s) both;
+}
+
+@keyframes ruled {
+  from {
+    stroke-dashoffset: 600;
+  }
+}
+
+@keyframes opened {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}

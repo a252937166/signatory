@@ -1,0 +1,26 @@
+/* A counter: each place is a wheel of ten digits, and only the digit in the window shows. */
+.counter {
+  position: relative;
+  display: inline-block;
+}
+
+.wheels {
+  display: inline-flex;
+  line-height: 1.3;
+}
+
+.wheel {
+  display: inline-block;
+  height: 1.3em;
+  overflow: hidden;
+}
+
+.wheel > span {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.8s var(--ease);
+}
+
+.wheel > span > span {
+  height: 1.3em;
+}

@@ -1,0 +1,196 @@
+.header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  min-height: 68px;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The wordmark and, ruled off beside it, the network it is built on. */
+.lead {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 18px);
+  margin-right: auto;
+  min-width: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/*
+ * The imprint: "Built on" and QDay's logo, in QDay's own colour. It is lettering, not a control,
+ * so nothing bounds it but the rule that sets it off from the wordmark.
+ */
+.imprint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: clamp(12px, 1.4vw, 18px);
+  border-left: 1px solid var(--rule-strong);
+  color: var(--text-3);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The ring is taller than the word, so the pair is centred on the word, not on the ring's box. */
+.imprint > span {
+  transform: translateY(0.5px);
+}
+
+.brand :global(.name) {
+  font-size: 1.62rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(16px, 2.6vw, 36px);
+}
+
+/* A plate link is underlined by a rule drawn from its left edge when the pointer comes to it. */
+.nav a {
+  padding-block: 8px;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) 0 100% / 0 1px no-repeat;
+  transition:
+    color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    background-size 0.3s var(--ease);
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--text);
+  background-size: 100% 1px;
+}
+
+.nav a[aria-current="page"] {
+  background-size: 0 1px;
+}
+
+.nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--signal);
+}
+
+/*
+ * Where the plate links leave less room, the way into the app is named in short and the imprint
+ * is the logo alone; its words stay for a screen reader.
+ */
+@media (max-width: 1100px) {
+  .long,
+  .imprint > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Narrower still, the logo is its ring: the drawing is cropped to it, not scaled down. */
+@media (max-width: 900px) and (min-width: 761px) {
+  .imprint svg {
+    width: 25.85px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 10px 0;
+  }
+
+  /* The wordmark keeps the first row with the right-hand slot; the imprint joins the second. */
+  .lead {
+    display: contents;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  /* The rule between the two rows, drawn by the break that starts the second. */
+  .header::after {
+    content: "";
+    order: 2;
+    flex: none;
+    width: 100%;
+    margin-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .nav {
+    order: 3;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav a {
+    padding-block: 12px;
+    white-space: nowrap;
+  }
+
+  .imprint {
+    order: 4;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .imprint svg {
+    width: 54.84px;
+    height: 16px;
+  }
+}
+
+/* On a small phone the wordmark is set a little smaller, so that what sits beside it still fits. */
+@media (max-width: 420px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand :global(.name) {
+    font-size: 1.42rem;
+  }
+}
+
+/* And a step smaller again on the common 360px phones, where "Connect wallet" still fits beside it. */
+@media (max-width: 380px) {
+  .header {
+    column-gap: 12px;
+  }
+
+  /* Beside three plate links there is room for the ring only. */
+  .imprint svg {
+    width: 17.3px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand :global(.name) {
+    font-size: 1.26rem;
+  }
+}

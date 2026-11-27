@@ -1,0 +1,38 @@
+/* A compact ruled control beside a value or in a code block's head: it copies, and says so in its own place. */
+.copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 0.75em;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+
+.copy:hover,
+.copy[data-state="copied"] {
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.copy[data-state="failed"] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+@media (pointer: coarse) {
+  .copy {
+    min-height: 36px;
+  }
+}

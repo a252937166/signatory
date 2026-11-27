@@ -1,0 +1,544 @@
+.field {
+  padding: var(--frame);
+  background: var(--ground-deep);
+}
+
+/* ------------------------------------------------------------------ Plate I */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 2 * var(--frame));
+  background: var(--ground);
+}
+
+.chart {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 45rem) minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  column-gap: clamp(20px, 3vw, 48px);
+  padding: clamp(20px, 2.4vw, 34px) var(--gutter) clamp(14px, 1.6vw, 22px);
+}
+
+.chart > :not(:first-child) {
+  position: relative;
+  z-index: 1;
+}
+
+/* The chart is measured with the pointer, so over it the pointer is a crosshair. */
+.chart {
+  cursor: crosshair;
+}
+
+.chart a,
+.chart button {
+  cursor: pointer;
+}
+
+.claim {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  padding-block: clamp(16px, 3.4vh, 64px);
+}
+
+/* The claim states the task in full, so it is set a size down from a display line: three lines, not five. */
+.claim :global(.display) {
+  font-size: clamp(2.3rem, 4vw, 3.55rem);
+  line-height: 1;
+}
+
+.claim :global(.lede) {
+  max-width: 50ch;
+  margin-top: clamp(18px, 2vw, 28px);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(24px, 2.8vw, 38px);
+}
+
+/* A compound that must not break at its hyphen. */
+.together {
+  white-space: nowrap;
+}
+
+/* The other ways in, under the two buttons: what the first costs the visitor, and where the code is. */
+.doors {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  max-width: 46ch;
+}
+
+.doors a {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doors a svg {
+  display: inline;
+  margin-left: 3px;
+}
+
+/* On the narrowest phones the question may leave its link's line; the link itself stays whole. */
+@media (max-width: 359px) {
+  .doors .together {
+    white-space: normal;
+  }
+}
+
+.keySpot {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  width: 1px;
+  height: 1px;
+  margin-top: -6vh;
+}
+
+.keyName {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.keyHash {
+  margin-top: 7px;
+  font-size: 0.8rem;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.keyNote {
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.legend {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  width: 15.5rem;
+  padding: 14px 16px 15px;
+  border: 1px solid var(--rule);
+  background: var(--ground);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+
+.legend ul {
+  display: grid;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend li i {
+  justify-self: center;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: var(--star);
+}
+
+.symbols {
+  padding-top: 11px;
+  border-top: 1px solid var(--rule);
+}
+
+.index {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  background: var(--ground);
+}
+
+.index > div {
+  padding: 15px clamp(10px, 1.3vw, 20px) 14px;
+}
+
+.index :global(.leader) {
+  flex-basis: 0.6em;
+  min-width: 0.6em;
+}
+
+.index > div:first-child {
+  padding-left: 0;
+}
+
+.index > div:last-child {
+  padding-right: 0;
+}
+
+.index > div + div {
+  border-left: 1px solid var(--rule);
+}
+
+.index dt {
+  font-size: 1.1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.index dd {
+  font-size: 0.8rem;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.caption {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  padding-top: 11px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-3);
+  /* A caption never ends on a word alone. */
+  text-wrap: pretty;
+}
+
+.caption :global(.name) {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-right: 0.3em;
+}
+
+@media (max-width: 1180px) {
+  .chart {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .legend {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    margin-bottom: 20px;
+  }
+
+  .claim {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: 45rem;
+  }
+
+  .keySpot {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    min-height: 220px;
+    margin: 0 0 0 22%;
+  }
+
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .index > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .index > div:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 640px) {
+  .chart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legend {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: stretch;
+    width: auto;
+    margin-bottom: 0;
+    border-inline: 0;
+    border-bottom: 0;
+    padding-inline: 0;
+  }
+
+  .keySpot {
+    min-height: 190px;
+    margin-left: 16%;
+  }
+
+  .index {
+    grid-row: 4;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .index > div {
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .index > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .caption {
+    grid-row: 5;
+  }
+}
+
+/* ----------------------------------------------------------- Plates II to VI */
+
+.plate {
+  margin-top: var(--frame);
+  padding: clamp(44px, 6.4vw, 104px) var(--gutter) clamp(14px, 1.6vw, 22px);
+  background: var(--ground);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: clamp(18px, 4.4vw, 80px);
+  margin-bottom: clamp(30px, 4.6vw, 68px);
+}
+
+.head :global(.title) {
+  max-width: 15ch;
+}
+
+.plate > .caption {
+  margin-top: clamp(30px, 4.4vw, 60px);
+}
+
+.ways {
+  margin-top: clamp(26px, 3.4vw, 48px);
+}
+
+.ways th[scope="row"],
+.keys th[scope="row"] {
+  width: 26%;
+  min-width: 12rem;
+  padding: 0.82rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--text);
+  white-space: normal;
+}
+
+.ways td,
+.keys td {
+  min-width: 14rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(30px, 4.4vw, 60px) 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.notes > div {
+  padding: 18px clamp(14px, 2vw, 28px) 4px;
+}
+
+.notes > div:first-child {
+  padding-left: 0;
+}
+
+.notes > div + div {
+  border-left: 1px solid var(--rule);
+}
+
+.notes dt {
+  font-size: 1.38rem;
+  font-weight: 500;
+}
+
+.notes dd {
+  margin-top: 7px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.provided {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(20px, 4vw, 64px);
+  margin-top: clamp(26px, 3.4vw, 44px);
+}
+
+.provided dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  max-width: 44rem;
+}
+
+.provided dt {
+  font-size: 1.24rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.provided dd {
+  font-size: 0.94rem;
+  color: var(--text-2);
+  text-align: right;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(18px, 4.4vw, 80px);
+  padding-bottom: clamp(44px, 6.4vw, 104px);
+}
+
+.limits :global(.title) {
+  max-width: 12ch;
+}
+
+.limits ul {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+@media (max-width: 900px) {
+  .head,
+  .limits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .head :global(.title),
+  .limits :global(.title) {
+    max-width: 18ch;
+  }
+
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notes > div,
+  .notes > div:first-child {
+    padding: 16px 0 14px;
+  }
+
+  .notes > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .provided {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .provided :global(.entry) {
+    display: grid;
+    gap: 1px;
+  }
+
+  .provided :global(.leader) {
+    display: none;
+  }
+
+  .provided dd {
+    text-align: left;
+  }
+}
+
+/* Reference tables become stacked entries on a phone: the row's name, then each cell under its own label. */
+@media (max-width: 760px) {
+  .stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .stack tr {
+    display: grid;
+    gap: 8px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .stack th[scope="row"],
+  .stack td {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .stack td + td,
+  .stack th + td {
+    padding-left: 0;
+  }
+
+  .stack td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+}
+
+/* The one entrance on the page: the claim settles onto the chart. Everything else is still. */
+@media (prefers-reduced-motion: no-preference) {
+  .claim > * {
+    animation: settle 0.9s var(--ease) both;
+  }
+
+  .claim > :nth-child(2) {
+    animation-delay: 0.09s;
+  }
+
+  .claim > :nth-child(3) {
+    animation-delay: 0.18s;
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}

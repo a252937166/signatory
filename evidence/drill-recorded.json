@@ -1,0 +1,117 @@
+{
+  "network": {
+    "name": "QDay Aevum Testnet",
+    "chainId": 44005,
+    "rehearsal": false
+  },
+  "recordedAt": "2026-11-23T12:44:22.026Z",
+  "events": [
+    {
+      "type": "start",
+      "wallet": "0x9E07eDc49888114cd07bb8122229848993E7EF29",
+      "account": "0x89668E1BB01d13300cC3416FA2E65c8D8E57812d",
+      "attacker": "0x0EA0bC7277A18b4f08d44101E9f9cD314131B527",
+      "balances": {
+        "wallet": "0",
+        "account": "650000",
+        "attacker": "650000"
+      },
+      "block": "3918732"
+    },
+    {
+      "type": "sending",
+      "step": "reset"
+    },
+    {
+      "type": "step",
+      "step": "reset",
+      "outcome": "success",
+      "receipt": {
+        "hash": "0x25209eef466f2a22da47f98fbe73d9924e31b9bfacd3cc9f6f07fd0e15bc4efb",
+        "status": "success",
+        "gasUsed": "98876",
+        "blockNumber": "3918737"
+      },
+      "amount": "650000",
+      "balances": {
+        "wallet": "650000",
+        "account": "650000",
+        "attacker": "0"
+      }
+    },
+    {
+      "type": "sending",
+      "step": "drain"
+    },
+    {
+      "type": "step",
+      "step": "drain",
+      "outcome": "success",
+      "receipt": {
+        "hash": "0xeaf2bb665ab34a899bca33f6fed035982afcc1c0a07b6033073bff66cfa6aeb2",
+        "status": "success",
+        "gasUsed": "98896",
+        "blockNumber": "3918744"
+      },
+      "amount": "650000",
+      "balances": {
+        "wallet": "0",
+        "account": "650000",
+        "attacker": "650000"
+      }
+    },
+    {
+      "type": "sending",
+      "step": "forge"
+    },
+    {
+      "type": "step",
+      "step": "forge",
+      "outcome": "reverted",
+      "receipt": {
+        "hash": "0xb3a8da5230d94a6dd9c054f46af9cc92bc033577b7bfb13777f9c39a27583700",
+        "status": "reverted",
+        "gasUsed": "63462",
+        "blockNumber": "3918750"
+      },
+      "note": "FiatTokenV2: invalid signature",
+      "amount": "650000",
+      "balances": {
+        "wallet": "0",
+        "account": "650000",
+        "attacker": "650000"
+      }
+    },
+    {
+      "type": "sending",
+      "step": "pay"
+    },
+    {
+      "type": "step",
+      "step": "pay",
+      "outcome": "success",
+      "receipt": {
+        "hash": "0x08e15c2429766dcfb0ad8c85b71b2224a8eec87fdafb862e0faef3ab5bc22258",
+        "status": "success",
+        "gasUsed": "198409",
+        "blockNumber": "3918763"
+      },
+      "amount": "1000",
+      "reference": "0x4452494c4c2d323631313233312d303031000000000000000000000000000000",
+      "balances": {
+        "wallet": "0",
+        "account": "649000",
+        "attacker": "650000"
+      }
+    },
+    {
+      "type": "done",
+      "balances": {
+        "wallet": "0",
+        "account": "649000",
+        "attacker": "650000"
+      },
+      "block": "3918765"
+    }
+  ]
+}

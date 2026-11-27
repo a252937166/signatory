@@ -1,0 +1,224 @@
+/* Page shells shared by the drill, the app, the developers' guide and the record. */
+
+.field,
+.desk {
+  padding: var(--frame);
+  background: var(--ground-deep);
+  min-height: 100dvh;
+}
+
+.sheet {
+  background: var(--ground);
+}
+
+/* A desk sheet is at least a window tall, so a short page does not stop in mid-air. */
+.desk > .sheet:only-child {
+  min-height: calc(100dvh - 2 * var(--frame));
+}
+
+.sheet + .sheet {
+  margin-top: var(--frame);
+}
+
+.body {
+  padding: clamp(36px, 5vw, 76px) var(--gutter) clamp(20px, 2.4vw, 32px);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: clamp(18px, 4.4vw, 80px);
+  margin-bottom: clamp(26px, 4vw, 56px);
+}
+
+.reading {
+  padding: clamp(40px, 6vw, 92px) var(--gutter) clamp(16px, 2vw, 24px);
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(28px, 4vw, 56px) 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.answers > div {
+  padding: 20px clamp(14px, 2vw, 30px) 6px;
+}
+
+.answers > div:first-child {
+  padding-left: 0;
+}
+
+.answers > div + div {
+  border-left: 1px solid var(--rule);
+}
+
+.answers dt {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.answers dd {
+  margin-top: 10px;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.parties {
+  display: grid;
+  gap: 9px;
+  max-width: 46rem;
+  margin: clamp(30px, 4vw, 56px) 0 0;
+}
+
+.parties dt {
+  font-size: 1.24rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.caption {
+  margin-top: clamp(28px, 4vw, 52px);
+  padding-top: 11px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-3);
+  max-width: none;
+}
+
+/* ------------------------------------------------------------- the record */
+
+.document {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(32px, 5vw, 72px) var(--gutter) clamp(48px, 7vw, 96px);
+}
+
+.contents {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  font-size: 0.9rem;
+}
+
+.contents ol {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+  border-left: 1px solid var(--rule);
+}
+
+.contents a {
+  display: block;
+  padding: 5px 0 5px 14px;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--text);
+  border-left-color: var(--text);
+}
+
+.column {
+  min-width: 0;
+  max-width: 54rem;
+}
+
+.column header :global(.lede) {
+  margin-top: 20px;
+  max-width: 58ch;
+}
+
+.column section {
+  margin-top: clamp(44px, 6vw, 84px);
+  scroll-margin-top: 20px;
+}
+
+.column section > :global(.heading) {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--text);
+}
+
+.column section > :global(.prose) {
+  margin-top: 16px;
+}
+
+.column section > :global(.prose) + :global(.prose) {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answers > div,
+  .answers > div:first-child {
+    padding: 18px 0 14px;
+  }
+
+  .answers > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .document {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contents {
+    position: static;
+  }
+
+  /* One line, moved sideways like the plates in the header, so the page's claim is not pushed down. */
+  .contents ol {
+    display: flex;
+    gap: 4px 18px;
+    margin-top: 6px;
+    border-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .contents a {
+    padding: 6px 0;
+    margin: 0;
+    border: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .parties :global(.entry) {
+    display: grid;
+    gap: 1px;
+  }
+
+  .parties :global(.leader) {
+    display: none;
+  }
+
+  .parties dd {
+    overflow-wrap: anywhere;
+  }
+
+  .parties :global(.figure) {
+    font-size: 0.72em;
+  }
+}
